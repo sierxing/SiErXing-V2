@@ -22,16 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: 只改了文案和样式就不审
+      - name: 只改了文案、样式和原型就不审
         id: need
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename')
-          if echo "$files" | grep -qvE '\.(md|css)$'; then
+          if echo "$files" | grep -qvE '^design/|\.(md|css)$'; then
             echo "review=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::只改了文案和样式，按约定不用 AI 审"
+            echo "::notice::只改了文案、样式和原型，按约定不用 AI 审"
           fi
       # 规则读的是主分支上的 .opencodereview/rule.json，所以改规则的那次改动，用旧规则来审
       - uses: alibaba/open-code-review@e5fa828b46402260be812065b284e84211358f4e # v1.15.2

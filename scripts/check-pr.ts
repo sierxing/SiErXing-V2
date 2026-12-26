@@ -4,12 +4,13 @@ import { pathToFileURL } from "node:url";
 
 const EXPLAIN_OVER = 400;
 const SPLIT_OVER = 1000;
-const GENERATED = /(^|\/)package-lock\.json$|\.snap$|(^|\/)drizzle\//;
+// 自动生成的，还有只拿来看的原型
+const NOT_COUNTED = /(^|\/)package-lock\.json$|\.snap$|(^|\/)drizzle\/|^design\//;
 
 export function countAdded(numstat: string): number {
   return numstat.split("\n").reduce((sum, line) => {
     const [added = "", , path = ""] = line.split("\t");
-    return GENERATED.test(path) ? sum : sum + (Number(added) || 0);
+    return NOT_COUNTED.test(path) ? sum : sum + (Number(added) || 0);
   }, 0);
 }
 
@@ -30,6 +31,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const added = countAdded(execFileSync("git", ["diff", "--numstat", `${BASE_SHA}...${HEAD_SHA}`], { encoding: "utf8" }));
   const problems = checkPr(PR_BODY, added);
   for (const p of problems) console.log(`::error::${p}`);
-  console.log(`新增 ${added} 行（自动生成的不算）${problems.length ? "" : "，可以"}`);
+  console.log(`新增 ${added} 行（自动生成的和原型不算）${problems.length ? "" : "，可以"}`);
   process.exit(problems.length ? 1 : 0);
 }
