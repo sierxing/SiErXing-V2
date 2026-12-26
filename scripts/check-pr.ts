@@ -28,7 +28,7 @@ export function checkPr(body: string, added: number): string[] {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { BASE_SHA, HEAD_SHA, PR_BODY = "" } = process.env;
   if (!BASE_SHA || !HEAD_SHA) throw new Error("缺 BASE_SHA 或 HEAD_SHA");
-  const added = countAdded(execFileSync("git", ["diff", "--numstat", `${BASE_SHA}...${HEAD_SHA}`], { encoding: "utf8" }));
+  const added = countAdded(execFileSync("git", ["-c", "core.quotepath=false", "diff", "--numstat", `${BASE_SHA}...${HEAD_SHA}`], { encoding: "utf8" }));
   const problems = checkPr(PR_BODY, added);
   for (const p of problems) console.log(`::error::${p}`);
   console.log(`新增 ${added} 行（自动生成的和原型不算）${problems.length ? "" : "，可以"}`);
