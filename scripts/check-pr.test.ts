@@ -21,6 +21,6 @@ test("超过 1000 行，写了原因也要拆", () => {
   expect(checkPr(`${ok}\n为什么这么大：懒得拆\n`, 1001)).toHaveLength(1);
 });
 
-test("自动生成的文件和图片不算行数", () => {
-  expect(countAdded("10\t2\tsrc/a.ts\n900\t0\tpackage-lock.json\n-\t-\ta.png\n5\t0\tsrc/b.ts\n")).toBe(15);
+test("自动生成的文件、原型和图片不算行数", () => {
+  expect(countAdded("10\t2\tsrc/a.ts\n900\t0\tpackage-lock.json\n3000\t0\tdesign/today/index.html\n-\t-\ta.png\n5\t0\tsrc/design/b.ts\n")).toBe(15);
 });
