@@ -1,0 +1,38 @@
+{
+  "name": "sierxing-v2",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:server": "node --watch src/server/main.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:layers": "depcruise src --config .dependency-cruiser.cjs",
+    "check:files": "node scripts/check-files.ts",
+    "check:secrets": "secretlint \"**/*\"",
+    "build": "vite build && vite build --ssr src/server/main.ts --outDir dist/server",
+    "check": "npm run typecheck && npm run check:layers && npm run check:files && npm run check:secrets && npm run test && npm run build",
+    "start": "node dist/server/main.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "dependency-cruiser": "^18.9.1",
+    "secretlint": "^15.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

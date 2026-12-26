@@ -1,0 +1,74 @@
+name: 发布
+# 合并不等于发布。想发的时候，到 Actions → 发布 → Run workflow，自己填版本号
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本号，比如 2.0.0
+        required: true
+      publish:
+        description: 真的发布。不勾就只打包试试
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release
+jobs:
+  pack:
+    name: 检查并打包
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 版本号对不对
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::只能从 main 发布"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::版本号要写成 2.0.0 这样"; exit 1; }
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" --silent 2>/dev/null; then echo "::error::v$VERSION 已经发过了"; exit 1; fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: 带上版本号打包
+        run: |
+          APP_VERSION="$VERSION" npm run build
+          name="SiErXing-V2-$VERSION"
+          mkdir -p "out/$name" && cp -r dist/web dist/server "out/$name/"
+          cd out && zip -qr "$name.zip" "$name" && sha256sum "$name.zip" > "$name.zip.sha256"
+      - name: 解开压缩包，真的启动一次
+        run: |
+          mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try" && unzip -q "$GITHUB_WORKSPACE"/out/*.zip && cd SiErXing-V2-*
+          PORT=3999 node server/main.mjs & sleep 3
+          curl -sf http://127.0.0.1:3999/api/health | tee /dev/stderr | grep -qF "\"version\":\"$VERSION\""
+          curl -sf http://127.0.0.1:3999/ | grep -q '<title>思而行</title>'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: out/*.zip*
+          if-no-files-found: error
+  publish:
+    name: 放到发布页
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - name: 压缩包没坏
+        run: sha256sum -c *.sha256
+      - name: 发布
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh release create "v$VERSION" *.zip* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes

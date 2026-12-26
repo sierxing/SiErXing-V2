@@ -1,0 +1,40 @@
+name: 第 1 关 机器查
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: 机器查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # 前面的没过，后面的也接着查，一次看全
+      - name: 类型
+        run: npm run typecheck
+      - name: 分层
+        if: ${{ !cancelled() }}
+        run: npm run check:layers
+      - name: 不该进仓库的文件
+        if: ${{ !cancelled() }}
+        run: npm run check:files
+      - name: 密钥
+        if: ${{ !cancelled() }}
+        run: npm run check:secrets
+      - name: 测试
+        if: ${{ !cancelled() }}
+        run: npm test
+      - name: 能不能打包
+        if: ${{ !cancelled() }}
+        run: npm run build
