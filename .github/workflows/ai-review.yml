@@ -42,9 +42,9 @@ jobs:
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
           llm_model: ${{ vars.OCR_LLM_MODEL }}
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
-          max_tokens_budget: ${{ vars.OCR_MAX_TOKENS || '0' }}
-          # 审查工具默认关掉思考，这里打开。换成 Claude 的接口时要删掉这行，它不认这个写法
-          llm_extra_body: '{"reasoning_effort":"high","stream":true}'
+          max_tokens_budget: ${{ vars.OCR_MAX_TOKENS }}
+          # 审查工具默认关掉思考，这里打开。Claude 的接口不认这个写法，所以用 Claude 时不传
+          llm_extra_body: ${{ vars.OCR_LLM_USE_ANTHROPIC == 'true' && '{}' || '{"reasoning_effort":"high","stream":true}' }}
           language: Chinese
           background: ${{ github.event.pull_request.body }}
           # 再次提交时，只审新改的部分，省钱
