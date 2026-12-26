@@ -49,5 +49,5 @@ jobs:
           background: ${{ github.event.pull_request.body }}
           # 再次提交时，只审新改的部分，省钱
           checkpoint_range: 'true'
-          # 「只提醒」的意见放进总结，不用逐条处理，也就不挡合并
+          # 「只提醒」的意见放进总结，不一条条贴在代码旁边
           route_severity_below: low
