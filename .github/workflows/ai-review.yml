@@ -4,7 +4,7 @@ name: 第 2 关 AI 审
 #   Secrets    OCR_LLM_AUTH_TOKEN     密钥
 #   Variables  OCR_LLM_MODEL          模型名字。没填之前，这一关显示「跳过」
 #   Variables  OCR_LLM_USE_ANTHROPIC  Claude 填 true，其他不用填
-#   Variables  OCR_MAX_TOKENS         每次最多用多少 token，不填就是 500000
+#   Variables  OCR_MAX_TOKENS         每次最多用多少 token，不填就是不设上限。设了上限，用完时没审到的文件也会显示通过
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -20,7 +20,7 @@ jobs:
     # 外人提交的改动拿不到密钥，也不花钱审
     if: vars.OCR_LLM_MODEL != '' && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: 只改了文案和样式就不审
         id: need
@@ -42,10 +42,12 @@ jobs:
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
           llm_model: ${{ vars.OCR_LLM_MODEL }}
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
-          max_tokens_budget: ${{ vars.OCR_MAX_TOKENS || '500000' }}
+          max_tokens_budget: ${{ vars.OCR_MAX_TOKENS }}
+          # 审查工具默认关掉思考，这里打开。Claude 的接口不认这个写法，所以用 Claude 时不传
+          llm_extra_body: ${{ vars.OCR_LLM_USE_ANTHROPIC == 'true' && '{}' || '{"reasoning_effort":"high","stream":true}' }}
           language: Chinese
           background: ${{ github.event.pull_request.body }}
           # 再次提交时，只审新改的部分，省钱
           checkpoint_range: 'true'
-          # 「只提醒」的意见放进总结，不用逐条处理，也就不挡合并
+          # 「只提醒」的意见放进总结，不一条条贴在代码旁边
           route_severity_below: low
