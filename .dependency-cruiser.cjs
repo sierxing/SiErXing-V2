@@ -2,19 +2,19 @@
 const rule = (name, comment, from, to) => ({ name, comment, severity: "error", from, to });
 const UI = "^src/(web/|features/.+\\.tsx$)";
 const ACTION = "^src/(actions/|features/[^/]+/actions\\.ts$)";
-const TEST = "\\.test\\.tsx?$";
+const TEST = "\\.test\\.tsx?$"; // 测试可以用别的层
 
 module.exports = {
   forbidden: [
-    rule("界面只找后台要", "数据和算好的数都由动作给，界面只管显示和操作，不自己算", { path: UI }, { path: "^src/(server|db|ai|rules|agent|cli)/" }),
-    rule("界面不直接跑动作", "要从接口调。只引用类型可以", { path: UI }, { path: ACTION, dependencyTypesNot: ["type-only"] }),
+    rule("界面只找后台要", "数据和算好的数都由动作给，界面只管显示和操作，不自己算", { path: UI, pathNot: TEST }, { path: "^src/(server|db|ai|rules|agent|cli)/" }),
+    rule("界面和命令不直接跑动作", "要从接口调。只引用类型可以", { path: [UI, "^src/cli/"], pathNot: TEST }, { path: ACTION, dependencyTypesNot: ["type-only"] }),
     rule("数据只走动作", "只有动作能碰数据库，这样网页看得到的，Agent 也一定看得到", { path: "^src/", pathNot: ["^src/db/", ACTION, TEST] }, { path: "^src/db/" }),
     rule("内置 Agent 只用动作", "给它的工具只能是动作", { path: "^src/agent/", pathNot: TEST }, { path: "^src/", pathNot: "^src/(agent|actions|ai)/" }),
-    rule("命令行只走接口", "CLI 和网页一样，从后台的接口进", { path: "^src/cli/", pathNot: TEST }, { path: "^src/", pathNot: "^src/cli/" }),
+    rule("命令行只走接口", "CLI 和网页一样，从后台的接口进", { path: "^src/cli/", pathNot: TEST }, { path: "^src/", pathNot: ["^src/cli/", ACTION] }),
     rule("Pi 不到处用", "只放在内置 Agent 和调用 AI 里，以后换别的 Agent 才不用重做", { path: "^src/", pathNot: "^src/(agent|ai)/" }, { path: "@earendil-works/" }),
     rule("规则只管算", "规则不碰界面、后台、数据库和 AI", { path: "^src/rules/", pathNot: TEST }, { pathNot: "^src/rules/" }),
-    rule("数据和AI不往上调", "下层不能反过来用上层", { path: "^src/(db|ai)/" }, { path: "^src/(web|server|features|actions|agent|cli)/" }),
-    rule("功能和动作不往上调", "不能反过来用界面、后台的外壳和 Agent", { path: "^src/(features|actions)/" }, { path: "^src/(web|server|agent|cli)/" }),
+    rule("数据和AI不往上调", "下层不能反过来用上层", { path: "^src/(db|ai)/", pathNot: TEST }, { path: "^src/(web|server|features|actions|agent|cli)/" }),
+    rule("功能和动作不往上调", "不能反过来用界面、后台的外壳和 Agent", { path: "^src/(features|actions)/", pathNot: TEST }, { path: "^src/(web|server|agent|cli)/" }),
     rule("代码不用原型", "design 里的原型只拿来看", { path: "^src" }, { path: "^design" }),
     rule("不能绕圈", "两个文件互相引用，改一个就牵动另一个", {}, { circular: true }),
   ],
