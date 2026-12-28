@@ -1,0 +1,93 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T12:00:00Z"
+  },
+  "title": "思而行 设计规范",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "SxRules.dc.html": {
+      "h": 960,
+      "radius": 24,
+      "title": "规矩",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "SxColor.dc.html": {
+      "h": 960,
+      "radius": 24,
+      "title": "颜色",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "SxType.dc.html": {
+      "h": 960,
+      "radius": 24,
+      "title": "字和大小",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "SxPictures.dc.html": {
+      "h": 960,
+      "radius": 24,
+      "title": "图",
+      "w": 1280,
+      "x": 0,
+      "y": 1080
+    },
+    "SxParts.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "radius": 24,
+      "title": "零件",
+      "w": 1280,
+      "x": 1360,
+      "y": 1080
+    },
+    "SxMotion.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "radius": 24,
+      "title": "交互",
+      "w": 1280,
+      "x": 2720,
+      "y": 1080
+    }
+  },
+  "order": [
+    "SxRules.dc.html",
+    "SxColor.dc.html",
+    "SxType.dc.html",
+    "SxPictures.dc.html",
+    "SxParts.dc.html",
+    "SxMotion.dc.html"
+  ],
+  "notes": {
+    "spec-1": {
+      "kind": "title1",
+      "maxW": 4000,
+      "size": 120,
+      "text": "思而行 设计规范",
+      "w": 240,
+      "x": -33,
+      "y": -420
+    },
+    "spec-2": {
+      "kind": "title1",
+      "maxW": 4000,
+      "size": 44,
+      "text": "只放已经定下来的。「零件」和「交互」两块可以点。",
+      "w": 240,
+      "x": -20,
+      "y": -230
+    }
+  },
+  "designSystems": []
+}

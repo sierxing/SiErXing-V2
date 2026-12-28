@@ -1,0 +1,61 @@
+/* 零件长什么样。颜色和大小来自 tokens.css，动多久来自 motion.css，这里不写死。 */
+.sx{font:var(--body-weight) var(--body-size)/var(--body-leading) var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.sx,.sx *,.sx *::before,.sx *::after{box-sizing:border-box}
+:where(.sx) :is(h1,h2,h3,p,ul,ol,figure){margin:0;padding:0;font:inherit}:where(.sx) :is(ul,ol){list-style:none}
+:where(.sx) :is(button,input){font:inherit;color:inherit;border:0;background:none;padding:0}:where(.sx) button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sx :focus{outline:0}.sx :focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.sx small{font-size:var(--small-size);color:var(--ink3)}
+
+/* 按钮 */
+.sx .btn{display:inline-flex;align-items:center;justify-content:center;height:var(--button);padding:0 var(--space-3);border-radius:var(--r3);flex:none;white-space:nowrap;transition:background-color var(--t-color),scale var(--d-touch) var(--e-touch)}
+.sx .btn:active{scale:var(--press);transition-duration:var(--t-press)}
+.sx .btn.go{background:var(--main);color:var(--on-main)}.sx .btn.go:hover{background:var(--main-over)}.sx .btn.go:active{background:var(--main-press)}
+.sx .btn.calm{background:var(--tint)}.sx .btn.calm:hover{background:var(--soft)}
+.sx .btn.bare{padding:0 var(--space-2);color:var(--ink2)}.sx .btn.bare:hover{background:var(--tint);color:var(--ink)}
+.sx .btn:disabled{background:var(--tint);color:var(--ink3);cursor:default;scale:1}
+
+/* 输入框：没有边，点进去才有一圈蓝 */
+.sx .field{width:100%;height:var(--button);line-height:var(--button);padding:0 var(--space-2);border-radius:var(--r3);background:var(--tint);transition:box-shadow var(--t-color)}
+.sx .field::placeholder{color:var(--ink3);opacity:1}.sx .field:is(:focus,.on){outline:0;box-shadow:inset 0 0 0 1.5px var(--main)}
+
+/* 能选的都用浏览器自带的勾选，藏在下面：键盘也能用，读屏也认得 */
+.sx label{position:relative;cursor:pointer}.sx label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sx label:has(:focus-visible){outline:2px solid var(--main);outline-offset:3px;border-radius:var(--r3)}
+
+/* 几个里选一个：底色跟着走过去 */
+.sx .choose{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.sx .choose label{height:var(--button);line-height:var(--button);text-align:center;color:var(--ink2);transition:color var(--t-color)}.sx .choose label:has(:checked){color:var(--ink)}
+.sx .choose .bed{position:absolute;left:0;top:0;height:100%;width:calc(100%/3);border-radius:var(--r3);background:var(--soft);transition:translate var(--d-near) var(--e-near)}
+.sx .choose:has(label:nth-of-type(2) :checked) .bed{translate:100%}.sx .choose:has(label:nth-of-type(3) :checked) .bed{translate:200%}
+
+/* 一行、打勾、开关 */
+.sx .line{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--button);text-align:left}
+.sx .line .tx{transition:color var(--t-in)}.sx :checked~.tx{color:var(--ink3)}
+.sx .round{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ring);transition:background-color var(--t-color),box-shadow var(--t-color)}
+.sx .round svg{width:16px;height:16px;fill:none;stroke:var(--on-main);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sx .round path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset var(--t-in)}
+.sx :checked~.round{background:var(--tick);box-shadow:none}.sx :checked~.round path{stroke-dashoffset:0;opacity:1}
+.sx .slot{flex:none;position:relative;width:44px;height:26px;margin-left:auto;border-radius:13px;background:var(--ring);transition:background-color var(--t-color)}
+.sx .slot::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:translate var(--d-touch) var(--e-touch)}
+.sx :checked~.slot{background:var(--tick)}.sx :checked~.slot::after{translate:18px}
+
+/* 图：浅底色上放一张画。画只用四样颜色 */
+.sx .pic{position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:200/136;border-radius:var(--r2);background:var(--t,var(--pic1))}
+.sx .pic svg{display:block;width:100%;height:100%}.sx .pic.small{border-radius:var(--r4)}
+.sx .g1{--t:var(--pic1)}.sx .g2{--t:var(--pic2)}.sx .g3{--t:var(--pic3)}
+.pp,.pw{fill:var(--draw-paper)}.pl{fill:var(--draw-line)}.pc{fill:var(--draw-blue)}.pd{fill:var(--draw-dark)}.pf{fill:var(--draw-page)}.pm{fill:var(--main)}.pk{fill:var(--look)}.pt{fill:var(--tick)}
+.ps{fill:none;stroke:var(--draw-blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+
+/* 一叠：东西多就叠起来 */
+.sx .pile{position:relative;isolation:isolate;display:block;width:100%;text-align:left}
+.sx .pile::before,.sx .pile::after{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:-6px;height:40px;border-radius:var(--r3);background:color-mix(in srgb,var(--t),var(--ring) 14%)}
+.sx .pile::after{z-index:-2;left:16px;right:16px;top:-12px;opacity:.6}
+
+/* 浮在上面的：小菜单、提示 */
+.sx .menu{padding:8px;border-radius:var(--r2);background:var(--paper);box-shadow:var(--lift)}
+.sx .menu button{display:block;width:100%;height:var(--button);padding:0 var(--space-2);border-radius:var(--r4);text-align:left;transition:background-color var(--t-color)}.sx .menu button:hover{background:var(--tint)}.sx .menu .gone{color:var(--gone)}
+.sx .toast{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:var(--row);padding:0 4px 0 20px;border-radius:var(--r2);background:var(--paper);box-shadow:var(--lift)}
+
+/* 进度 */
+.sx .walked{display:block;height:8px;border-radius:4px;background:var(--ring2);overflow:hidden}.sx .walked i{display:block;height:100%;border-radius:4px;background:var(--tick)}
+@media (prefers-reduced-motion:reduce){.sx,.sx *{transition-duration:0s!important}}
