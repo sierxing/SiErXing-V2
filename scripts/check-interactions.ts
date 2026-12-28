@@ -20,6 +20,7 @@ const CALLS = new Set(["animate", "startViewTransition", "requestAnimationFrame"
 const EVENTS = /^(click|dblclick|contextmenu|pointer|mouse|touch|key|wheel|scroll|drag|drop|input|change)/;
 const PACKAGES = /^(motion|framer-motion|gsap|animejs|lottie-[\w-]+|@react-spring\/.+|react-transition-group|@formkit\/auto-animate|@radix-ui\/.+|radix-ui|@headlessui\/.+|@base-ui-components\/.+|@dnd-kit\/.+|react-aria(-components)?|vaul|sonner|cmdk)(\/|$)/;
 
+// 语法树每种节点的字段都不一样，不一个个写类型，所以用 any
 type Node = { type: string; start: number; [key: string]: any };
 
 function walk(node: unknown, visit: (n: Node) => void): void {
@@ -43,8 +44,12 @@ export function checkPage(path: string, code: string): string[] {
       if (TAGS.has(n.name.name)) add(n, `<${n.name.name}> 要${TAKE}`);
       else for (const a of n.attributes) if (a.type === "JSXAttribute" && PROPS.test(a.name.name)) add(a, `<${n.name.name}> 上的 ${a.name.name} 要${TAKE}`);
     }
-    if (n.type === "Property" && STYLES.test(n.key.name ?? n.key.value)) add(n, `${n.key.name ?? n.key.value}，${NO_MOTION}`);
-    if (n.type === "Property" && (n.key.name ?? n.key.value) === "behavior" && n.value.value === "smooth") add(n, `behavior: "smooth"，${NO_MOTION}`);
+    // 只看写出来的对象。从别处拿一个叫 transition 的值，不算自己写
+    if (n.type === "ObjectExpression") for (const p of n.properties) {
+      const name = p.key?.name ?? p.key?.value ?? "";
+      if (STYLES.test(name)) add(p, `${name}，${NO_MOTION}`);
+      if (name === "behavior" && p.value.value === "smooth") add(p, `behavior: "smooth"，${NO_MOTION}`);
+    }
     if (n.type === "Literal" && typeof n.value === "string") text(n, n.value);
     if (n.type === "TemplateElement") text(n, n.value.cooked ?? "");
     if (n.type === "CallExpression") {
@@ -57,7 +62,8 @@ export function checkPage(path: string, code: string): string[] {
       if (STYLES.test(name)) add(n, `${name}，${NO_MOTION}`);
       if (/^on/.test(name) && EVENTS.test(name.slice(2))) add(n, `自己听 ${name}，要${TAKE}`);
     }
-    if ((n.type === "ImportDeclaration" || n.type === "ImportExpression") && PACKAGES.test(n.source.value ?? "")) add(n, `${n.source.value} 只能在交互库里用`);
+    // 引进来的、转手导出的，都带 source
+    if (n.source && PACKAGES.test(n.source.value ?? "")) add(n, `${n.source.value} 只能在交互库里用`);
   });
   return problems;
 }
