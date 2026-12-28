@@ -10,7 +10,7 @@ module.exports = {
     rule("交互库只给界面用", "交互库里是界面的零件，后台、动作和规则用不着", { path: "^src/", pathNot: [UI, TEST] }, { path: "^src/interactions/" }),
     rule("交互库不往上调", "零件不认识具体的页面和功能，这样哪都能用", { path: "^src/interactions/", pathNot: TEST }, { path: "^src/", pathNot: "^src/interactions/" }),
     rule("壳只给界面用", "App 的壳装在手机里，后台、动作和 CLI 用不着", { path: "^src/", pathNot: [UI, "^src/shell/", TEST] }, { path: "^src/shell/" }),
-    rule("壳里不放页面和规则", "壳只管手机才有的能力。页面和规则放进来，电脑上就没有了", { path: "^src/shell/", pathNot: TEST }, { path: "^src/", pathNot: "^src/shell/" }),
+    rule("壳不往上调", "壳只管手机才有的能力。页面和规则不放进来，要用别的由页面传给它", { path: "^src/shell/", pathNot: TEST }, { path: "^src/", pathNot: "^src/shell/" }),
     rule("手机的能力只在壳里", "提醒、相机、分享，页面只管问壳要，电脑上没有的由壳换成电脑的做法", { path: "^src/", pathNot: "^src/shell/" }, { path: "(^|/)(@capacitor|@capawesome|capacitor-|cordova-)" }),
     rule("界面和命令不直接跑动作", "要从接口调。只引用类型可以", { path: [UI, "^src/cli/"], pathNot: TEST }, { path: ACTION, dependencyTypesNot: ["type-only"] }),
     rule("数据只走动作", "只有动作能碰数据库，这样网页看得到的，Agent 也一定看得到", { path: "^src/", pathNot: ["^src/db/", ACTION, TEST] }, { path: "^src/db/" }),

@@ -14,6 +14,7 @@ const CONNECT = `连后台只在 ${API} 里写。App 里后台不在同一个地
 const PHONE = "页面不判断是不是手机，只看屏幕宽窄。手机才有的能力问 src/shell 要";
 const STORE = "要存在设备上的，交给 src/shell。手机空间不够时，系统会清掉网页自己存的";
 const ADDRESS = "后台的地址能换，不写死";
+const PIECE = "零件不碰后台和设备，要用的由页面传进来"; // 零件引用不了 src/web 和 src/shell
 
 const NAMES: Record<string, string> = {
   fetch: CONNECT, EventSource: CONNECT, WebSocket: CONNECT, XMLHttpRequest: CONNECT,
@@ -25,6 +26,7 @@ const PARTS: Record<string, Record<string, string>> = {
   document: { cookie: STORE },
 };
 const GLOBAL = new Set(["window", "globalThis", "self"]);
+const MEMBER = new Set(["Property", "PropertyDefinition", "MethodDefinition", "TSPropertySignature", "TSMethodSignature"]);
 
 // window.navigator 和 navigator 算同一个
 const nameOf = (n: Node): string => (n.type === "MemberExpression" && GLOBAL.has(n.object.name) ? n.property.name ?? n.property.value : n.name) ?? "";
@@ -36,10 +38,12 @@ export function check(path: string, read: () => string): string[] {
   if (errors.length) return [`${path}：读不懂这个文件，${errors[0]!.message}`];
   const problems: string[] = [];
   const add = (n: Node, name: string, why: string | undefined) => {
-    if (why && !(why === CONNECT && path === API)) problems.push(`${path}:${code.slice(0, n.start).split("\n").length}：${name}，${why}`);
+    if (!why || (why === CONNECT && path === API)) return;
+    const how = why !== ADDRESS && path.startsWith("src/interactions/") ? PIECE : why;
+    problems.push(`${path}:${code.slice(0, n.start).split("\n").length}：${name}，${how}`);
   };
   const look = (table: Record<string, string> | undefined, n: Node, name: string) => add(n, name, table && Object.hasOwn(table, name) ? table[name] : undefined);
-  const notGlobal = new Set<Node>(); // 只是名字一样，比如 api.fetch、{ fetch: 1 }
+  const notGlobal = new Set<Node>(); // 只是名字一样，比如 api.fetch、{ fetch: 1 }、类型里的 fetch
   walk(program, (n) => {
     if (n.type === "MemberExpression") {
       if (!n.computed) notGlobal.add(n.property);
@@ -50,12 +54,12 @@ export function check(path: string, read: () => string): string[] {
       const from = GLOBAL.has(n.init.name) ? NAMES : PARTS[nameOf(n.init)];
       for (const p of n.id.properties) if (p.key) look(from, p, p.key.name ?? p.key.value ?? "");
     }
-    if ((n.type === "Property" || n.type === "PropertyDefinition") && !n.computed && !n.shorthand) notGlobal.add(n.key);
+    if (MEMBER.has(n.type) && !n.computed && !n.shorthand) notGlobal.add(n.key);
     if (n.type === "Identifier" && !notGlobal.has(n)) look(NAMES, n, n.name);
-    const text = n.type === "Literal" ? n.value : n.type === "TemplateElement" ? n.value.cooked : undefined;
+    const text = n.type === "TemplateElement" ? n.value.cooked : n.type === "Literal" && n.value;
     if (typeof text === "string" && /^(https?|wss?):\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(text)) add(n, text, ADDRESS);
   });
-  return problems;
+  return [...new Set(problems)];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
