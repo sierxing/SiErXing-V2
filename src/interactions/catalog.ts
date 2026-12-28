@@ -96,6 +96,7 @@ export const INTERACTIONS = {
   "app-open": { name: "打开应用", when: "打开应用、切回来" },
   command: { name: "快捷命令框", when: "不用鼠标，直接打字找" },
   sidebar: { name: "侧栏收窄", when: "侧栏收窄、放宽" },
+  resize: { name: "拖中间的线", when: "左右两栏，自己定各占多宽" },
   "sidebar-add": { name: "左边多出一项", when: "侧栏里多了一个功能" },
   theme: { name: "白天换到夜晚", when: "白天换到夜晚" },
 } satisfies Record<string, { name: string; when: string }>;
