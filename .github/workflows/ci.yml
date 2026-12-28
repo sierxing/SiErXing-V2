@@ -29,6 +29,9 @@ jobs:
       - name: 交互是不是从库里拿的
         if: ${{ !cancelled() }}
         run: npm run check:interactions
+      - name: 会不会和手机 App 打架
+        if: ${{ !cancelled() }}
+        run: npm run check:app
       - name: 不该进仓库的文件
         if: ${{ !cancelled() }}
         run: npm run check:files

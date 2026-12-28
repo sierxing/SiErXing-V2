@@ -21,9 +21,9 @@ const EVENTS = /^(click|dblclick|contextmenu|pointer|mouse|touch|key|wheel|scrol
 const PACKAGES = /^(motion|framer-motion|gsap|animejs|lottie-[\w-]+|@react-spring\/.+|react-transition-group|@formkit\/auto-animate|@radix-ui\/.+|radix-ui|@headlessui\/.+|@base-ui-components\/.+|@dnd-kit\/.+|react-aria(-components)?|vaul|sonner|cmdk)(\/|$)/;
 
 // 语法树每种节点的字段都不一样，不一个个写类型，所以用 any
-type Node = { type: string; start: number; [key: string]: any };
+export type Node = { type: string; start: number; [key: string]: any };
 
-function walk(node: unknown, visit: (n: Node) => void): void {
+export function walk(node: unknown, visit: (n: Node) => void): void {
   if (Array.isArray(node)) return node.forEach((n) => walk(n, visit));
   if (!node || typeof node !== "object") return;
   if (typeof (node as Node).type === "string") visit(node as Node);
