@@ -13,10 +13,11 @@
     "test": "vitest run",
     "check:layers": "depcruise src --config .dependency-cruiser.cjs",
     "check:interactions": "node scripts/check-interactions.ts",
+    "check:app": "node scripts/check-app.ts",
     "check:files": "node scripts/check-files.ts",
     "check:secrets": "secretlint \"**/*\"",
     "build": "vite build && vite build --ssr src/server/main.ts --outDir dist/server",
-    "check": "npm run typecheck && npm run check:layers && npm run check:interactions && npm run check:files && npm run check:secrets && npm run test && npm run build",
+    "check": "npm run typecheck && npm run check:layers && npm run check:interactions && npm run check:app && npm run check:files && npm run check:secrets && npm run test && npm run build",
     "start": "node dist/server/main.mjs"
   },
   "dependencies": {

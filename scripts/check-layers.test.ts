@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
 const PI = "@earendil-works/pi-coding-agent";
+const CAMERA = "@capacitor/camera";
 // 谁，引用了谁，应该被哪条拦下（空的是可以这样用）
 const CASES: [from: string, to: string, blockedBy?: string][] = [
   ["src/web/db.ts", "src/db/index.ts", "界面只找后台要"],
@@ -15,6 +16,11 @@ const CASES: [from: string, to: string, blockedBy?: string][] = [
   ["src/server/part.ts", "src/interactions/fold.tsx", "交互库只给界面用"],
   ["src/interactions/up.tsx", "src/web/types.ts", "交互库不往上调"],
   ["src/interactions/db.tsx", "src/db/index.ts", "界面只找后台要"],
+  ["src/server/remind.ts", "src/shell/index.ts", "壳只给界面用"],
+  ["src/interactions/photo.tsx", "src/shell/index.ts", "交互库不往上调"],
+  ["src/shell/page.ts", "src/web/types.ts", "壳只用壳里的"],
+  ["src/shell/rules.ts", "src/rules/time.ts", "壳只用壳里的"],
+  ["src/web/camera.ts", CAMERA, "手机的能力只在壳里"],
   ["src/server/db.ts", "src/db/index.ts", "数据只走动作"],
   ["src/features/plan/other.ts", "src/db/index.ts", "数据只走动作"],
   ["src/agent/db.ts", "src/db/index.ts", "内置 Agent 只用动作"],
@@ -29,6 +35,9 @@ const CASES: [from: string, to: string, blockedBy?: string][] = [
   ["src/web/types.ts", "type src/features/plan/actions.ts"],
   ["src/web/Today.tsx", "src/interactions/fold.tsx"],
   ["src/features/plan/Card.tsx", "src/interactions/fold.tsx"],
+  ["src/web/share.ts", "src/shell/index.ts"],
+  ["src/features/plan/Share.tsx", "src/shell/index.ts"],
+  ["src/shell/camera.ts", CAMERA],
   ["src/cli/types.ts", "type src/features/plan/actions.ts"],
   ["src/web/count.test.ts", "src/rules/time.ts"],
   ["src/features/plan/Page.test.tsx", "src/features/plan/actions.ts"],
@@ -51,10 +60,10 @@ beforeAll(() => {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     writeFileSync(join(root, file), text);
   };
-  for (const file of ["src/db/index.ts", "src/ai/index.ts", "src/rules/time.ts", "src/cli/http.ts", "src/interactions/fold.tsx"]) write(file, "export const x = 1;\n");
+  for (const file of ["src/db/index.ts", "src/ai/index.ts", "src/rules/time.ts", "src/cli/http.ts", "src/interactions/fold.tsx", "src/shell/index.ts"]) write(file, "export const x = 1;\n");
   for (const [from, target] of CASES) {
     const to = target.replace(/^type /, "");
-    const path = to === PI ? PI : relative(dirname(from), to).replaceAll("\\", "/").replace(/^(?!\.)/, "./");
+    const path = to.startsWith("@") ? to : relative(dirname(from), to).replaceAll("\\", "/").replace(/^(?!\.)/, "./");
     write(from, to === target ? `import * as y from "${path}";\nexport const x = y;\n` : `import type { x } from "${path}";\nexport type X = typeof x;\n`);
   }
   copyFileSync("tsconfig.json", join(root, "tsconfig.json"));
