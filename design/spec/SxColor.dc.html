@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>颜色</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sierxing/tokens.css">
+<link rel="stylesheet" href="ds/sierxing/motion.css">
+<link rel="stylesheet" href="ds/sierxing/parts.css">
+<link rel="stylesheet" href="spec.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@300..500&amp;display=swap">
+</helmet>
+<div class="sx board" data-theme="{{ theme }}">
+<header><h1>颜色</h1><p>底色占九成，蓝色只有一点点。</p></header>
+<div class="panels two">
+<section class="panel day2" data-theme="day"><div class="head"><h2>白天</h2></div>
+<ul class="sw"><li><b style="background:var(--paper)"></b><span>大面板</span><small>#fefdfa</small></li><li><b style="background:var(--ground)"></b><span>最外面的底</span><small>#f5f3ee</small></li><li><b style="background:var(--soft)"></b><span>选中的</span><small>#e9e6de</small></li><li><b style="background:var(--tint)"></b><span>输入框</span><small>#f5f2ec</small></li></ul>
+<ul class="sw"><li><b style="background:var(--paper);color:var(--ink)">字</b><span>主要的字</span><small>#3a3b40</small></li><li><b style="background:var(--paper);color:var(--ink2)">字</b><span>次要的字</span><small>#626369</small></li><li><b style="background:var(--paper);color:var(--ink3)">字</b><span>小字</span><small>#6b6c71</small></li><li><b style="background:var(--main);color:var(--on-main)">字</b><span>按钮上的字</span><small>#fbfcff</small></li></ul>
+<ul class="sw"><li><b style="background:var(--main)"></b><span>主按钮</span><small>#4467a3</small></li><li><b style="background:var(--tick)"></b><span>打勾</span><small>#6f8dbd</small></li><li><b style="background:var(--draw-blue)"></b><span>图里的蓝</span><small>#a9bddb</small></li><li><b style="background:var(--pick)"></b><span>标出一句</span><small>#dfe8f5</small></li></ul>
+<ul class="sw"><li><b style="background:var(--pic1)"></b><span>图底，雾蓝</span><small>#e6ebf2</small></li><li><b style="background:var(--pic2)"></b><span>图底，米色</span><small>#f0ebdf</small></li><li><b style="background:var(--pic3)"></b><span>图底，淡绿</span><small>#e5ebe1</small></li><li><b style="background:var(--draw-paper)"></b><span>图里的纸</span><small>#fffefc</small></li></ul>
+<ul class="sw"><li><b style="background:var(--paper);color:var(--go)">字</b><span>做完了</span><small>#1c6a43</small></li><li><b style="background:var(--paper);color:var(--look)">字</b><span>要留意</span><small>#8f5116</small></li><li><b style="background:var(--paper);color:var(--gone)">字</b><span>找不回来</span><small>#a3303f</small></li></ul></section>
+<section class="panel day2" data-theme="night"><div class="head"><h2>夜晚</h2><small>还没最后定</small></div>
+<ul class="sw"><li><b style="background:var(--paper)"></b><span>大面板</span><small>#282e34</small></li><li><b style="background:var(--ground)"></b><span>最外面的底</span><small>#1d2126</small></li><li><b style="background:var(--soft)"></b><span>选中的</span><small>#363f4a</small></li><li><b style="background:var(--tint)"></b><span>输入框</span><small>#323940</small></li></ul>
+<ul class="sw"><li><b style="background:var(--paper);color:var(--ink)">字</b><span>主要的字</span><small>#e2e2da</small></li><li><b style="background:var(--paper);color:var(--ink2)">字</b><span>次要的字</span><small>#b2b8bf</small></li><li><b style="background:var(--paper);color:var(--ink3)">字</b><span>小字</span><small>#a6acb4</small></li><li><b style="background:var(--main);color:var(--on-main)">字</b><span>按钮上的字</span><small>#121f37</small></li></ul>
+<ul class="sw"><li><b style="background:var(--main)"></b><span>主按钮</span><small>#89abdf</small></li><li><b style="background:var(--tick)"></b><span>打勾</span><small>#89abdf</small></li><li><b style="background:var(--draw-blue)"></b><span>图里的蓝</span><small>#7f9cc8</small></li><li><b style="background:var(--pick)"></b><span>标出一句</span><small>#364865</small></li></ul>
+<ul class="sw"><li><b style="background:var(--pic1)"></b><span>图底，雾蓝</span><small>#35404e</small></li><li><b style="background:var(--pic2)"></b><span>图底，米色</span><small>#3d3e3b</small></li><li><b style="background:var(--pic3)"></b><span>图底，淡绿</span><small>#36423f</small></li><li><b style="background:var(--draw-paper)"></b><span>图里的纸</span><small>#4b5663</small></li></ul>
+<ul class="sw"><li><b style="background:var(--paper);color:var(--go)">字</b><span>做完了</span><small>#89cba6</small></li><li><b style="background:var(--paper);color:var(--look)">字</b><span>要留意</span><small>#dfb277</small></li><li><b style="background:var(--paper);color:var(--gone)">字</b><span>找不回来</span><small>#eb9aa2</small></li></ul></section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme === 'dark' ? 'night' : 'day' };
+  }
+}
+</script>
+</body>
+</html>
