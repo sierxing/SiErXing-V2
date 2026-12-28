@@ -26,6 +26,9 @@ jobs:
       - name: 分层
         if: ${{ !cancelled() }}
         run: npm run check:layers
+      - name: 交互是不是从库里拿的
+        if: ${{ !cancelled() }}
+        run: npm run check:interactions
       - name: 不该进仓库的文件
         if: ${{ !cancelled() }}
         run: npm run check:files

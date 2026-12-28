@@ -12,6 +12,9 @@ const CASES: [from: string, to: string, blockedBy?: string][] = [
   ["src/web/count.ts", "src/rules/time.ts", "界面只找后台要"],
   ["src/features/plan/Page.tsx", "src/rules/time.ts", "界面只找后台要"],
   ["src/web/run.ts", "src/features/plan/actions.ts", "界面和命令不直接跑动作"],
+  ["src/server/part.ts", "src/interactions/fold.tsx", "交互库只给界面用"],
+  ["src/interactions/up.tsx", "src/web/types.ts", "交互库不往上调"],
+  ["src/interactions/db.tsx", "src/db/index.ts", "界面只找后台要"],
   ["src/server/db.ts", "src/db/index.ts", "数据只走动作"],
   ["src/features/plan/other.ts", "src/db/index.ts", "数据只走动作"],
   ["src/agent/db.ts", "src/db/index.ts", "内置 Agent 只用动作"],
@@ -24,6 +27,8 @@ const CASES: [from: string, to: string, blockedBy?: string][] = [
   ["src/db/up.ts", "src/actions/index.ts", "数据和AI不往上调"],
   ["src/features/plan/up.ts", "src/agent/index.ts", "功能和动作不往上调"],
   ["src/web/types.ts", "type src/features/plan/actions.ts"],
+  ["src/web/Today.tsx", "src/interactions/fold.tsx"],
+  ["src/features/plan/Card.tsx", "src/interactions/fold.tsx"],
   ["src/cli/types.ts", "type src/features/plan/actions.ts"],
   ["src/web/count.test.ts", "src/rules/time.ts"],
   ["src/features/plan/Page.test.tsx", "src/features/plan/actions.ts"],
@@ -46,7 +51,7 @@ beforeAll(() => {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     writeFileSync(join(root, file), text);
   };
-  for (const file of ["src/db/index.ts", "src/ai/index.ts", "src/rules/time.ts", "src/cli/http.ts"]) write(file, "export const x = 1;\n");
+  for (const file of ["src/db/index.ts", "src/ai/index.ts", "src/rules/time.ts", "src/cli/http.ts", "src/interactions/fold.tsx"]) write(file, "export const x = 1;\n");
   for (const [from, target] of CASES) {
     const to = target.replace(/^type /, "");
     const path = to === PI ? PI : relative(dirname(from), to).replaceAll("\\", "/").replace(/^(?!\.)/, "./");
