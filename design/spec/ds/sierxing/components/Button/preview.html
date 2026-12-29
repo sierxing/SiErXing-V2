@@ -32,7 +32,7 @@
 .sx .btn.go{font-weight:var(--now-weight);color:var(--on-main);background:var(--main1) linear-gradient(180deg,var(--main1),var(--main2));box-shadow:var(--push)}.sx .btn.go:hover{filter:brightness(1.06)}
 .sx .btn:is(.go,.calm):active{box-shadow:var(--sunk);filter:none}
 .sx .btn.bare{padding:0 var(--space-2);color:var(--ink2)}.sx .btn.bare:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
-.sx .btn:disabled{font-weight:var(--body-weight);background:var(--slot);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink3);cursor:default;scale:1;filter:none}
+.sx .btn:disabled:is(*,:hover){font-weight:var(--body-weight);background:var(--slot);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink3);cursor:default;scale:1;filter:none}
 
 /* 输入框：凹下去，等着填。点进去才有一圈蓝 */
 .sx .field{display:block;width:100%;height:var(--row);line-height:var(--row);padding:0 var(--space-2);border-radius:var(--r3);background:var(--slot);box-shadow:var(--sunk);transition:box-shadow var(--t-color)}
@@ -67,49 +67,49 @@
    格子变大是为了多看到一层，不是把字放大：三档的字号、圆角、边距都一样，上面摆的东西也在同一个位置 */
 .sx .goals{display:grid;grid-template-columns:repeat(4,222px);grid-auto-rows:var(--tile);gap:var(--space-3)}.sx .goals.desk{grid-template-columns:repeat(4,1fr);margin-top:var(--space-3)}
 .sx .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px 24px 24px;border-radius:var(--r2);background:var(--face);box-shadow:var(--rise);user-select:none;-webkit-user-select:none;transition:box-shadow var(--t-in) ease-out,translate var(--d-touch) var(--e-touch)}
-.sx .tile:hover{box-shadow:var(--rise2)}.goals:not(.dragging) .tile:not(.open):hover{translate:0 -2px}
+.sx .tile:hover{box-shadow:var(--rise2)}:where(.sx) .goals:not(.dragging) .tile:not(.open):hover{translate:0 -2px}
 .sx .tile.m{grid-column:span 2}.sx .tile.l{grid-column:span 4}
 .sx .tile .name{max-width:100%;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:var(--sub-size);font-weight:var(--sub-weight);line-height:28px;letter-spacing:var(--sub-tracking)}
-.tile button.name::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
+:where(.sx) .tile button.name::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
 .sx .tile button.name:focus-visible{outline:0}.sx .tile:has(button.name:focus-visible){outline:2px solid var(--main);outline-offset:3px}
-.tile .left{margin-top:auto;line-height:24px;color:var(--ink2);white-space:nowrap}
+:where(.sx) .tile .left{margin-top:auto;line-height:24px;color:var(--ink2);white-space:nowrap}
 /* 要凑齐的几样，齐一样亮一样 */
-.bits{display:flex;gap:4px;width:100%;margin-top:10px}.bits i,.row .dot{flex:1;height:6px;border-radius:3px;background:var(--hole);box-shadow:var(--sunk)}
-.bits i.on{background:linear-gradient(180deg,var(--step1),var(--step2));box-shadow:inset 0 1px 0 var(--main-shine),0 1px 2px color-mix(in srgb,var(--step2) 45%,transparent)}
-.got-it .bits i.on{--step1:var(--got1);--step2:var(--got2)}
+:where(.sx) .bits{display:flex;gap:4px;width:100%;margin-top:10px}:where(.sx) .bits i,:where(.sx) .row .dot{flex:1;height:6px;border-radius:3px;background:var(--hole);box-shadow:var(--sunk)}
+:where(.sx) .bits i.on{background:linear-gradient(180deg,var(--step1),var(--step2));box-shadow:inset 0 1px 0 var(--main-shine),0 1px 2px color-mix(in srgb,var(--step2) 45%,transparent)}
+:where(.sx) .got-it .bits i.on{--step1:var(--got1);--step2:var(--got2)}
 /* 中：再加现在做什么。大：左半张和「中」一模一样，右半张再加还差哪几样 */
 .sx .tile:is(.m,.l):not(.box){display:grid;grid-template-columns:fit-content(70%) 1fr;grid-template-rows:28px 6px;align-content:start;align-items:baseline;gap:14px 12px}.sx .tile.l:not(.box){padding-right:calc(50% + 36px)}
-.tile:is(.m,.l):not(.box) .left{margin:0}.tile:is(.m,.l):not(.box) .bits{grid-column:1/-1;margin:0}
-.tray,.rows{position:absolute;border-radius:var(--r4);background:var(--slot);box-shadow:var(--sunk)}.tray{left:8px;right:8px;top:88px;bottom:8px}.l .tray{right:calc(50% + 20px)}
-.now{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:100%;padding:0 16px}
-.now span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now .btn{position:relative;z-index:3}
-.rows{left:calc(50% + 20px);right:8px;top:8px;bottom:8px;display:flex;flex-direction:column}
-.rows .row{display:flex;align-items:center;gap:14px;flex:1;margin:0 16px;color:var(--ink2)}.rows .row+.row{border-top:1px solid var(--line)}
-.row .dot{flex:none;width:20px}.row .half{background:linear-gradient(90deg,var(--step2) 50%,var(--hole) 0)}.row .none{visibility:hidden}
+:where(.sx) .tile:is(.m,.l):not(.box) .left{margin:0}:where(.sx) .tile:is(.m,.l):not(.box) .bits{grid-column:1/-1;margin:0}
+:where(.sx) .tray,:where(.sx) .rows{position:absolute;border-radius:var(--r4);background:var(--slot);box-shadow:var(--sunk)}:where(.sx) .tray{left:8px;right:8px;top:88px;bottom:8px}:where(.sx) .l .tray{right:calc(50% + 20px)}
+:where(.sx) .now{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:100%;padding:0 16px}
+:where(.sx) .now span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:where(.sx) .now .btn{position:relative;z-index:3}
+:where(.sx) .rows{left:calc(50% + 20px);right:8px;top:8px;bottom:8px;display:flex;flex-direction:column}
+:where(.sx) .rows .row{display:flex;align-items:center;gap:14px;flex:1;margin:0 16px;color:var(--ink2)}:where(.sx) .rows .row+.row{border-top:1px solid var(--line)}
+:where(.sx) .row .dot{flex:none;width:20px}:where(.sx) .row .half{background:linear-gradient(90deg,var(--step2) 50%,var(--hole) 0)}:where(.sx) .row .none{visibility:hidden}
 
 /* 中间空着的格子：凹下去一块，这一行就还是齐的。把卡片拖上去就放在那儿。最后一张后面不画，到头了就是到头了 */
-.pit{border-radius:var(--r2);background:var(--slot);box-shadow:var(--sunk)}.pit.t2{grid-column:span 2}.pit.t3{grid-column:span 3}
+:where(.sx) .pit{border-radius:var(--r2);background:var(--slot);box-shadow:var(--sunk)}:where(.sx) .pit.t2{grid-column:span 2}:where(.sx) .pit.t3{grid-column:span 3}
 /* 加一个：在标题那一行的右边，或者夹子写着名字的那一条上，东西再多也不动 */
-.sx .btn.add{gap:6px;padding:0 var(--space-3) 0 calc(var(--space-3) - 8px)}.add svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.sx .btn.add{gap:6px;padding:0 var(--space-3) 0 calc(var(--space-3) - 8px)}:where(.sx) .add svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 
 /* 收藏夹：后背、纸、前面的口袋。停上去，纸往上探一点，口袋往外张一点。打开以后还是这几样，只是大了 */
 .sx .tile.box{flex-direction:row;align-items:flex-end;gap:12px;padding:0 24px 24px;background:none;box-shadow:none;isolation:isolate;perspective:700px}.sx .tile.box:hover{box-shadow:none}
-.back,.front,.box .paper,.mini{--line:var(--box-line)}.back,.front{position:absolute;display:block}.sx .tile.away{visibility:hidden}
-.back{inset:12px 0 0;z-index:-3;border-radius:0 var(--r2) var(--r2) var(--r2);background:linear-gradient(180deg,var(--box1),var(--box2));box-shadow:var(--rise)}
-.back::before{content:"";position:absolute;left:0;top:-12px;width:88px;height:13px;border-radius:var(--r4) var(--r4) 0 0;background:var(--box1);box-shadow:inset 0 1px 0 var(--glint),0 -1px 0 var(--line),-1px 0 0 var(--line),1px 0 0 var(--line)}
-.box .paper,.mini{border-radius:var(--r4);background:var(--face);box-shadow:inset 0 1px 0 var(--glint),0 0 0 1px var(--line),0 4px 10px -4px var(--cast4);transition:translate var(--d-near) var(--e-near),box-shadow var(--t-in) ease-out}
-.front{left:0;right:0;bottom:0;height:76px;z-index:-1;border-radius:var(--r4) var(--r4) var(--r2) var(--r2);background:linear-gradient(180deg,var(--pocket1),var(--pocket2));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:inset 0 1px 0 var(--glint),inset 0 0 0 1px color-mix(in srgb,var(--glint) 22%,transparent),0 -4px 10px -3px var(--box-cast);transform-origin:50% 100%;transition:transform var(--d-near) var(--e-near)}
-.goals:not(.dragging) .box.s:not(.open):hover .front{transform:rotateX(-14deg)}.goals:not(.dragging) .box.m:not(.open):hover .front{transform:rotateX(-7deg)}
+:where(.sx) .back,:where(.sx) .front,:where(.sx) .box .paper,:where(.sx) :is(.mini,.minis){--line:var(--box-line)}:where(.sx) .back,:where(.sx) .front{position:absolute;display:block}.sx .tile.away{visibility:hidden}
+:where(.sx) .back{inset:12px 0 0;z-index:-3;border-radius:0 var(--r2) var(--r2) var(--r2);background:linear-gradient(180deg,var(--box1),var(--box2));box-shadow:var(--rise)}
+:where(.sx) .back::before{content:"";position:absolute;left:0;top:-12px;width:88px;height:13px;border-radius:var(--r4) var(--r4) 0 0;background:var(--box1);box-shadow:inset 0 1px 0 var(--glint),0 -1px 0 var(--line),-1px 0 0 var(--line),1px 0 0 var(--line)}
+:where(.sx) .box .paper,:where(.sx) .mini{border-radius:var(--r4);background:var(--face);box-shadow:inset 0 1px 0 var(--glint),0 0 0 1px var(--line),0 4px 10px -4px var(--cast4);transition:translate var(--d-near) var(--e-near),box-shadow var(--t-in) ease-out}
+:where(.sx) .front{left:0;right:0;bottom:0;height:76px;z-index:-1;border-radius:var(--r4) var(--r4) var(--r2) var(--r2);background:linear-gradient(180deg,var(--pocket1),var(--pocket2));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:inset 0 1px 0 var(--glint),inset 0 0 0 1px color-mix(in srgb,var(--glint) 22%,transparent),0 -4px 10px -3px var(--box-cast);transform-origin:50% 100%;transition:transform var(--d-near) var(--e-near)}
+:where(.sx) .goals:not(.dragging) .box.s:not(.open):hover .front{transform:rotateX(-14deg)}:where(.sx) .goals:not(.dragging) .box.m:not(.open):hover .front{transform:rotateX(-7deg)}
 .sx .tile.box .name{position:static}.sx .tile.box .left{margin:0 0 1px;color:var(--box-ink)}
 /* 纸插成前后两排，一排两张，和打开以后的位置对得上。小：白纸。中：纸上露出名字 */
-.files{position:absolute;z-index:-2;left:12px;right:12px;top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:35px;gap:0 8px}
+:where(.sx) .files{position:absolute;z-index:-2;left:12px;right:12px;top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:35px;gap:0 8px}
 .sx .files .paper{position:relative;height:112px;padding:6px 14px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:24px;box-shadow:inset 0 1px 0 var(--glint),0 0 0 1px var(--line),0 -3px 8px -2px var(--cast3)}
-.goals:not(.dragging) .box:not(.open):hover .files .paper{translate:0 -4px}.goals:not(.dragging) .box:not(.open):hover .files .paper:nth-child(n+3){translate:0 -2px}
+:where(.sx) .goals:not(.dragging) .box:not(.open):hover .files .paper{translate:0 -4px}:where(.sx) .goals:not(.dragging) .box:not(.open):hover .files .paper:nth-child(n+3){translate:0 -2px}
 /* 大：一排四张，每张上面有名字和还差多少，能直接点进去 */
-.minis{position:absolute;left:12px;right:12px;top:24px;height:112px;z-index:-2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;clip-path:inset(-20px -20px 36px)}
-.box.l button.name::after{top:auto;height:76px}.box.l .minis{pointer-events:none}.box.l .mini{pointer-events:auto}
-.sx .mini{display:grid;grid-template-columns:fit-content(70%) 1fr;grid-template-rows:24px 6px;align-content:start;align-items:baseline;gap:12px 10px;min-width:0;padding:14px 16px;text-align:left}.goals:not(.dragging) .mini:hover{translate:0 -4px;box-shadow:inset 0 1px 0 var(--glint),0 0 0 1px var(--line),0 8px 16px -6px var(--cast4)}
-.sx .mini b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;line-height:24px}.mini em{font-style:normal;line-height:24px;color:var(--ink2);white-space:nowrap}.mini .bits{grid-column:1/-1;margin:0}
-.sx .rest,.sx .rest b{color:var(--box-ink);font-weight:400}.minis:is(.n2,.n3)::after{content:"";border-radius:var(--r4)}.minis.n2::after{grid-column:span 2}.minis:is(.n2,.n3)::after,.sx .box .rest,.sx .box .mini.rest:hover{background:var(--box-hole);box-shadow:inset 0 1px 3px var(--cast3),inset 0 0 0 1px var(--line)}
+:where(.sx) .minis{position:absolute;left:12px;right:12px;top:24px;height:112px;z-index:-2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;clip-path:inset(-20px -20px 36px)}
+:where(.sx) .box.l button.name::after{top:auto;height:76px}:where(.sx) .box.l .minis{pointer-events:none}:where(.sx) .box.l .mini{pointer-events:auto}
+.sx .mini{display:grid;grid-template-columns:fit-content(70%) 1fr;grid-template-rows:24px 6px;align-content:start;align-items:baseline;gap:12px 10px;min-width:0;padding:14px 16px;text-align:left}:where(.sx) .goals:not(.dragging) .mini:hover{translate:0 -4px;box-shadow:inset 0 1px 0 var(--glint),0 0 0 1px var(--line),0 8px 16px -6px var(--cast4)}
+.sx .mini b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;line-height:24px}:where(.sx) .mini em{font-style:normal;line-height:24px;color:var(--ink2);white-space:nowrap}:where(.sx) .mini .bits{grid-column:1/-1;margin:0}
+.sx .rest,.sx .rest b{color:var(--box-ink);font-weight:400}:where(.sx) .minis:is(.n2,.n3)::after{content:"";border-radius:var(--r4)}:where(.sx) .minis.n2::after{grid-column:span 2}:where(.sx) .minis:is(.n2,.n3)::after,.sx .box .rest,.sx .box .mini.rest:hover{background:var(--box-hole);box-shadow:inset 0 1px 3px var(--cast3),inset 0 0 0 1px var(--line)}
 @media (prefers-reduced-motion:reduce){.sx,.sx *{transition-duration:0s!important}}
-</style><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../motion.css"><link rel="stylesheet" href="../../parts.css"><style>body{margin:0;background:var(--ground)}.show{padding:32px}.rowx{display:flex;gap:8px}.half{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sx .goals{grid-template-columns:repeat(2,222px)}</style></head><body><div class="sx show"><div class="rowx"><button type="button" class="btn go">继续</button><button type="button" class="btn calm">先不做</button><button type="button" class="btn bare">跳过</button><button type="button" class="btn" disabled>点不了</button></div></div></body></html>
+</style><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../motion.css"><link rel="stylesheet" href="../../parts.css"><style>body{margin:0;background:var(--ground)}.show{padding:32px}.rowx{display:flex;gap:8px}.half{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style></head><body><div class="sx show"><div class="rowx"><button type="button" class="btn go">继续</button><button type="button" class="btn calm">先不做</button><button type="button" class="btn bare">跳过</button><button type="button" class="btn" disabled>点不了</button></div></div></body></html>
