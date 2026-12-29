@@ -34,10 +34,10 @@
       "x": 2720,
       "y": 0
     },
-    "SxPictures.dc.html": {
+    "SxMaterial.dc.html": {
       "h": 960,
       "radius": 24,
-      "title": "图",
+      "title": "材质",
       "w": 1280,
       "x": 0,
       "y": 1080
@@ -65,7 +65,7 @@
     "SxRules.dc.html",
     "SxColor.dc.html",
     "SxType.dc.html",
-    "SxPictures.dc.html",
+    "SxMaterial.dc.html",
     "SxParts.dc.html",
     "SxMotion.dc.html"
   ],
@@ -83,7 +83,7 @@
       "kind": "title1",
       "maxW": 4000,
       "size": 44,
-      "text": "只放已经定下来的。「零件」和「交互」两块可以点。",
+      "text": "东西少，每一样都做得像真的。「零件」和「交互」两块可以点。",
       "w": 240,
       "x": -20,
       "y": -230

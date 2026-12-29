@@ -15,6 +15,7 @@ export const INTERACTIONS = {
   switch: { name: "开关", when: "打开或关掉一个设置" },
   pick: { name: "几个里选一个", when: "几个里挑一个，五个以内，全摆出来" },
   select: { name: "下拉选", when: "几个里挑一个，六到二十个，收起来" },
+  turn: { name: "自己露出按钮", when: "一张卡片上能改的就两三件" },
   menu: { name: "小菜单", when: "一个按钮后面还有几个动作，点右键也算" },
 
   // 就在这里多看一点
@@ -23,6 +24,7 @@ export const INTERACTIONS = {
   "read-more": { name: "展开全文", when: "一段话太长，先露开头" },
   "show-more": { name: "多看几个", when: "一长串，先露几个" },
   stack: { name: "一叠摊开", when: "同类的好几份，平时叠在一起" },
+  folder: { name: "收藏夹打开", when: "好几样装在一个夹子里，打开看看再回来" },
   "nested-list": { name: "一层套一层", when: "目录那样，一级套着一级" },
   "map-open": { name: "图上长出下一层", when: "图上的一格，下面还有几样" },
   photo: { name: "点图看大图", when: "一张图看不清" },
@@ -42,6 +44,7 @@ export const INTERACTIONS = {
 
   // 要他写、要他给
   field: { name: "填写", when: "写几个字" },
+  ask: { name: "按钮变成问题", when: "加一样东西，得先问一句" },
   suggest: { name: "边打边出候选", when: "二十个以上里挑，打几个字就找到" },
   rename: { name: "当场改名字", when: "改一个已经有的词" },
   autosave: { name: "自己存", when: "写一大段，边写边存" },
@@ -57,6 +60,8 @@ export const INTERACTIONS = {
   remove: { name: "删一条，还能反悔", when: "少了一条，还能放回来" },
   undo: { name: "撤销和重做", when: "撤掉刚才那一下，不管是什么，按 Ctrl Z 也行" },
   reorder: { name: "拖着换位置", when: "自己拖着排" },
+  group: { name: "拖到一起", when: "拖到一起收成一组，或者从里面拿出来" },
+  size: { name: "换大小", when: "一张卡片想多看一点，或者少看一点" },
   sort: { name: "先后变了", when: "程序重新排了先后" },
   filter: { name: "边找边变少", when: "只看其中一部分，点条件或者打字" },
   "multi-select": { name: "选几个一起处理", when: "选好几条一起处理" },
