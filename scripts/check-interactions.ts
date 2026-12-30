@@ -57,7 +57,7 @@ export function checkPage(path: string, code: string): string[] {
       if (CALLS.has(name)) add(n, `${name}()，${NO_MOTION}`);
       if (name === "addEventListener" && EVENTS.test(n.arguments[0]?.value ?? "")) add(n, `自己听 ${n.arguments[0].value}，要${TAKE}`);
     }
-    if (n.type === "NewExpression" && n.callee.name === "ResizeObserver") add(n, `ResizeObserver，要${TAKE}`);
+    if (n.type === "NewExpression" && (n.callee.property?.name ?? n.callee.name) === "ResizeObserver") add(n, `ResizeObserver，要${TAKE}`);
     if (n.type === "AssignmentExpression" && n.left.type === "MemberExpression") {
       const name = n.left.property.name ?? n.left.property.value ?? "";
       if (STYLES.test(name)) add(n, `${name}，${NO_MOTION}`);
