@@ -59,6 +59,14 @@
       "w": 1280,
       "x": 2720,
       "y": 1080
+    },
+    "SxWords.dc.html": {
+      "h": 960,
+      "radius": 24,
+      "title": "界面文字",
+      "w": 1280,
+      "x": 0,
+      "y": 2160
     }
   },
   "order": [
@@ -67,7 +75,8 @@
     "SxType.dc.html",
     "SxMaterial.dc.html",
     "SxParts.dc.html",
-    "SxMotion.dc.html"
+    "SxMotion.dc.html",
+    "SxWords.dc.html"
   ],
   "notes": {
     "spec-1": {
