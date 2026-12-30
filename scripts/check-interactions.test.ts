@@ -19,6 +19,8 @@ const BAD: [what: string, path: string, code: string][] = [
   ["直接调动画", "src/web/move.ts", `export const f = (el: Element) => el.animate([], 200);`],
   ["一帧一帧自己动", "src/web/move.ts", `requestAnimationFrame(() => {});`],
   ["自己听鼠标", "src/web/move.ts", `document.addEventListener("pointermove", () => {});`],
+  ["自己听窗口变大变小", "src/web/move.ts", `window.addEventListener("resize", () => {});`],
+  ["自己量大小", "src/web/move.ts", `new ResizeObserver(() => {}).observe(document.body);`],
   ["用代码改过渡", "src/web/move.ts", `export const f = (el: HTMLElement) => { el.style.transition = "all 1s"; };`],
   ["用代码接键盘", "src/web/move.ts", `window.onkeydown = () => {};`],
   ["平滑滚动", "src/web/move.ts", `window.scrollTo({ top: 0, behavior: "smooth" });`],
