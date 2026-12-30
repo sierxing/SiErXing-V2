@@ -17,7 +17,7 @@ const PROPS = /^(on(?!Submit$|Load$|Error$)[A-Z]\w*|contentEditable|draggable)$/
 const STYLES = /^((Webkit|Moz)?(transition|animation)([A-Z]\w*)?|viewTransitionName|scrollBehavior)$/;
 const CLASSES = /(^|\s)([^\s:]+:)*!?(transition(-[^\s]+)?|(animate|duration|ease|delay)-[^\s]+|scroll-smooth)(?=\s|$)/;
 const CALLS = new Set(["animate", "startViewTransition", "requestAnimationFrame"]);
-const EVENTS = /^(click|dblclick|contextmenu|pointer|mouse|touch|key|wheel|scroll|drag|drop|input|change)/;
+const EVENTS = /^(click|dblclick|contextmenu|pointer|mouse|touch|key|wheel|scroll|drag|drop|input|change|resize)/;
 const PACKAGES = /^(motion|framer-motion|gsap|animejs|lottie-[\w-]+|@react-spring\/.+|react-transition-group|@formkit\/auto-animate|@radix-ui\/.+|radix-ui|@headlessui\/.+|@base-ui-components\/.+|@dnd-kit\/.+|react-aria(-components)?|vaul|sonner|cmdk)(\/|$)/;
 
 // 语法树每种节点的字段都不一样，不一个个写类型，所以用 any
@@ -57,6 +57,7 @@ export function checkPage(path: string, code: string): string[] {
       if (CALLS.has(name)) add(n, `${name}()，${NO_MOTION}`);
       if (name === "addEventListener" && EVENTS.test(n.arguments[0]?.value ?? "")) add(n, `自己听 ${n.arguments[0].value}，要${TAKE}`);
     }
+    if (n.type === "NewExpression" && (n.callee.property?.name ?? n.callee.name) === "ResizeObserver") add(n, `ResizeObserver，要${TAKE}`);
     if (n.type === "AssignmentExpression" && n.left.type === "MemberExpression") {
       const name = n.left.property.name ?? n.left.property.value ?? "";
       if (STYLES.test(name)) add(n, `${name}，${NO_MOTION}`);
