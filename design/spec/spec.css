@@ -106,3 +106,11 @@ body{margin:0}
 .kb:has(label:nth-of-type(8) :checked) .found li:nth-child(8),
 .kb:has(label:nth-of-type(9) :checked) .found li:nth-child(9),
 .kb:has(label:nth-of-type(10) :checked) .found li:nth-child(10){display:flex}
+
+/* 界面文字 */
+.say{grid-template-rows:352px 1fr}.say .four{padding-bottom:0}.say figcaption small{display:block;line-height:24px}
+.got3{width:184px;height:132px;padding:4px 8px;border-radius:var(--r3);background:var(--slot);box-shadow:var(--sunk)}.got3 p{padding:0 8px;line-height:36px}.sx .got3 small{display:block;padding:0 8px;line-height:24px}
+.got3 ul{display:grid;gap:4px}.got3 li{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 6px 0 12px;border-radius:var(--r4);background:var(--face);box-shadow:var(--rise)}.got3 svg{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:1.7;stroke-linecap:round}
+.two3{display:grid;justify-items:center;gap:16px}.two3 .btn{width:128px}
+.same{display:flex;flex-direction:column;justify-content:space-between}.same ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px}.pair .same+.same ul{grid-template-columns:repeat(2,1fr)}
+.same li b,.same li small{display:block;line-height:24px;white-space:nowrap}.same li b{font-weight:500}

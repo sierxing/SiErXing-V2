@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>界面文字</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sierxing/tokens.css">
+<link rel="stylesheet" href="ds/sierxing/motion.css">
+<link rel="stylesheet" href="ds/sierxing/parts.css">
+<link rel="stylesheet" href="spec.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@300..500&amp;display=swap">
+</helmet>
+<div class="sx board" data-theme="{{ theme }}">
+<header><h1>界面文字</h1><p>只看这几个字，就知道它是什么、点了会怎样。</p></header>
+<div class="panels say">
+<section class="panel four">
+<figure><div class="scene mid" aria-hidden="true" inert><div class="got3"><p>已添加 2 个</p><ul><li><span>简历</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"></path></svg></li><li><span>模拟面试</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"></path></svg></li></ul></div></div><figcaption>每一格都有标题，用名词<small>不写「带上的放在这里」</small></figcaption></figure><figure><div class="scene mid" aria-hidden="true" inert><div class="got3"><p>已添加</p><small>还没有添加功能</small></div></div><figcaption>空的时候，只说现在的状态<small>不写「先空着也行」</small></figcaption></figure><figure><div class="scene mid" aria-hidden="true" inert><div class="two3"><button type="button" class="btn go" tabindex="-1">新建目标</button><button type="button" class="btn calm" tabindex="-1">取消</button></div></div><figcaption>按钮用动词，说清点了会怎样<small>不写「就这么走」</small></figcaption></figure><figure><div class="scene mid" aria-hidden="true" inert><div style="zoom:.8"><div class="goals one1"><div class="tile s"><b class="name">小红书</b><span class="left">还差 3 项</span><div class="bits" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></div></div><figcaption>状态用固定的词，加上数字<small>不写「3 样不用做」</small></figcaption></figure>
+</section>
+<div class="pair"><section class="panel same"><h2>动作，各页都叫这个</h2><ul><li><b>新建</b><small>从无到有</small></li><li><b>添加</b><small>从现成的里选</small></li><li><b>移除</b><small>拿出去，东西还在</small></li><li><b>删除</b><small>东西没有了</small></li><li><b>完成</b><small>填好了、选好了</small></li><li><b>取消</b><small>不做了</small></li><li><b>关闭</b><small>看完了</small></li><li><b>撤销</b><small>刚才那步不算</small></li><li><b>继续</b><small>接着上次的做</small></li><li><b>跳过</b><small>这一项不做</small></li><li><b>恢复</b><small>跳过的又要做</small></li><li><b>搜索</b><small>用名称或用途找</small></li></ul></section>
+<section class="panel same"><h2>状态</h2><ul><li><b>还差 3 项</b><small>没做完</small></li><li><b>已添加 5 个</b><small>选了多少</small></li><li><b>已跳过 3 项</b><small>不做的</small></li><li><b>已完成</b><small>一件事</small></li><li><b>已达成</b><small>整个目标</small></li><li><b>未规划</b><small>还没有计划</small></li><li><b>未排入</b><small>时间不够</small></li><li><b>正在找资料</b><small>要等的</small></li></ul></section></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme === 'dark' ? 'night' : 'day' };
+  }
+}
+</script>
+</body>
+</html>
