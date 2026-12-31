@@ -89,7 +89,6 @@ export const INTERACTIONS = {
   "done-one": { name: "做完一件", when: "照着顺序做，勾掉这件，接着做下一件" },
   "done-day": { name: "今天的都做完了", when: "勾掉的是今天最后一件" },
   "done-stage": { name: "走完一大步", when: "走完一大步，几周才一次" },
-  "move-later": { name: "今天没做完", when: "今天做不完，挪到明天" },
 
   // 手机上用手划
   "swipe-row": { name: "往左滑一行", when: "一行还能做别的事" },
